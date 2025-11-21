@@ -1,0 +1,66 @@
+---
+import RegisterButton from '../RegisterButton.astro';
+
+interface Pillar {
+  heading: string;
+  description: string;
+}
+
+interface Props {
+  mission?: string;
+  pillars?: Pillar[];
+  buttonText?: string;
+}
+
+const {
+  mission = 'Our mission is to improve suburban quality of life by reducing car dependency and promoting active transportation.',
+  pillars = [
+    {
+      heading: 'Community Well-Being',
+      description: 'Improve the health, safety, and connectivity of suburban neighborhoods',
+    },
+    {
+      heading: 'Sustainable Mobility',
+      description: 'Foster a culture of biking and walking as viable and desirable alternatives',
+    },
+    {
+      heading: 'Active Participation',
+      description: 'Believe in the power of collective action and community involvement',
+    },
+  ],
+  buttonText = 'Register',
+} = Astro.props;
+---
+
+<section class="bg-black text-white min-h-screen flex flex-col justify-between p-8 md:p-12 xl:p-16">
+  <div class="flex flex-col gap-12 md:gap-16 lg:gap-20">
+    <div class="max-w-4xl">
+      <p class="text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold leading-tight text-white">
+        {mission}
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 lg:gap-16">
+      {pillars.map((pillar) => (
+        <div class="flex flex-col gap-4">
+          <h3 class="text-xl md:text-2xl lg:text-3xl font-bold text-white">
+            {pillar.heading}
+          </h3>
+          <p class="text-base md:text-lg lg:text-xl leading-relaxed text-white">
+            {pillar.description}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <div class="mt-auto pt-8 md:pt-12">
+    <RegisterButton variant="secondary" size="lg" class="!bg-neutral-800 !text-white inline-flex items-center gap-2 hover:!bg-neutral-900">
+      <span>{buttonText}</span>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </RegisterButton>
+  </div>
+</section>
+

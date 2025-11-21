@@ -1,0 +1,47 @@
+---
+import Button from '../button';
+import RegisterButton from '../RegisterButton.astro';
+
+interface Props {
+  headline?: string;
+  description?: string;
+  registerButtonText?: string;
+  newsletterButtonText?: string;
+}
+
+const {
+  headline = 'Upcoming Event',
+  description = 'Ditch the gridlock and embrace the open road. Run, donate, or bring the vibe on May 12, 2025 starting at the Green Bay Trail.',
+  registerButtonText = 'Register',
+  newsletterButtonText = 'Newsletter',
+} = Astro.props;
+---
+
+<section class="bg-primary-500 min-h-screen flex items-center justify-center p-8 md:p-12 xl:p-16">
+  <div class="max-w-4xl w-full text-center">
+    <h2 class="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight text-neutral-900 mb-8 md:mb-12">
+      {headline}
+    </h2>
+    
+    <p class="text-lg md:text-xl lg:text-2xl leading-relaxed text-neutral-900 mb-12 md:mb-16 max-w-3xl mx-auto">
+      {description}
+    </p>
+
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 md:gap-6">
+      <RegisterButton variant="secondary" size="lg" class="!bg-neutral-800 !text-white inline-flex items-center gap-2 hover:!bg-neutral-900 w-full sm:w-auto">
+        <span>{registerButtonText}</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </RegisterButton>
+      
+      <Button client:load variant="secondary" size="lg" class="!bg-neutral-800 !text-white inline-flex items-center gap-2 hover:!bg-neutral-900 w-full sm:w-auto">
+        {newsletterButtonText}
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </Button>
+    </div>
+  </div>
+</section>
+

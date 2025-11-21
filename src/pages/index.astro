@@ -1,0 +1,98 @@
+---
+import HomeHero from '../components/sections/HomeHero.astro';
+import HeroSection from '../components/sections/HeroSection.astro';
+import StatsSection from '../components/sections/StatsSection.astro';
+import MissionSection from '../components/sections/MissionSection.astro';
+import ContactSection from '../components/sections/ContactSection.astro';
+import Modal from '../components/Modal.astro';
+import RegisterForm from '../components/forms/RegisterForm';
+
+import secondaryRunImage from '../assets/images/secondary-run.png';
+import primaryRunImage from '../assets/images/primary-run.png';
+import contactImage from '../assets/images/run.png';
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <title>Running for Change — Home</title>
+    <meta
+      name="description"
+      content="Running for Change — community run gathering at Green Bay Trail, Glencoe, IL on May 12, 2025."
+    />
+  </head>
+  <body class="font-primary antialiased">
+    <HomeHero 
+      location="Green Bay Trail, Glencoe, IL"
+      date="May 12, 2025"
+      time="6AM – NOON"
+      registerButtonText="Register"
+      backgroundImage={primaryRunImage}
+    />
+
+    <HeroSection 
+      headline="Stride Together, Shape Tomorrow."
+      text="Ditch the gridlock and embrace the open road. Run, donate, or bring the vibe as we create pathways for a healthier, more connected community, one step at a time."
+      buttonText="Newsletter"
+      backgroundImage={secondaryRunImage}
+    />
+
+    <StatsSection 
+      leftAmount="30K Raised"
+      leftSubtext="By North Shore residents"
+      leftButtonText="About Us"
+      rightHeadline="Don't Miss a Step"
+      rightText="Get the latest updates and details about the event."
+      rightButtonText="Newsletter"
+    />
+
+    <MissionSection 
+      text="Our mission is to improve suburban quality of life by reducing car dependency and promoting active transportation."
+      buttonText="Register"
+    />
+
+    <ContactSection 
+      backgroundImage={contactImage}
+      email="hello@runningforchange.org"
+      sponsorshipEmail="hello@runningforchange.org"
+    />
+
+    <Modal id="register-modal" title="Register for Running for Change">
+      <RegisterForm client:load />
+    </Modal>
+
+    <script is:inline>
+      // Ensure modal can be opened
+      document.addEventListener('DOMContentLoaded', function() {
+        function openRegisterModal() {
+          var modal = document.getElementById('register-modal');
+          if (modal) {
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+          }
+        }
+        
+        // Expose globally
+        window.openRegisterModal = openRegisterModal;
+        
+        // Also handle clicks on register buttons
+        document.addEventListener('click', function(e) {
+          var target = e.target;
+          var button = target.closest ? target.closest('[data-register-button="true"], button') : null;
+          
+          if (button && (
+            (button.textContent && button.textContent.toLowerCase().includes('register')) ||
+            button.getAttribute('data-register-button') === 'true'
+          )) {
+            openRegisterModal();
+          }
+        }, true);
+      });
+    </script>
+  </body>
+</html>

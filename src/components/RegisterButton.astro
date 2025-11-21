@@ -1,0 +1,57 @@
+---
+import Button from './button';
+
+interface Props {
+  variant?: 'primary' | 'secondary' | 'outline';
+  size?: 'sm' | 'md' | 'lg' | 'xl';
+  class?: string;
+}
+
+const {
+  variant = 'primary',
+  size = 'lg',
+  class: className = '',
+} = Astro.props;
+---
+
+<Button 
+  client:load 
+  variant={variant} 
+  size={size} 
+  class={className}
+  data-register-button="true"
+  onClick={(e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const modal = document.getElementById('register-modal');
+    if (modal) {
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    } else if (typeof window !== 'undefined' && (window as any).openRegisterModal) {
+      (window as any).openRegisterModal();
+    }
+  }}
+>
+  <slot />
+</Button>
+
+<script is:inline>
+  // Fallback handler for register buttons
+  document.addEventListener('click', function(e) {
+    var target = e.target;
+    var button = target.closest ? target.closest('[data-register-button="true"]') : null;
+    
+    if (button) {
+      var modal = document.getElementById('register-modal');
+      if (modal) {
+        e.preventDefault();
+        e.stopPropagation();
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+  }, true);
+</script>
+

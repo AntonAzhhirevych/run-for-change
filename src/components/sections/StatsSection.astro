@@ -1,0 +1,58 @@
+---
+import Button from '../button';
+
+interface Props {
+  leftAmount?: string;
+  leftSubtext?: string;
+  leftButtonText?: string;
+  rightHeadline?: string;
+  rightText?: string;
+  rightButtonText?: string;
+  leftBackgroundImage?: string;
+}
+
+const {
+  leftAmount = '30K Raised',
+  leftSubtext = 'By North Shore residents',
+  leftButtonText = 'About Us',
+  rightHeadline = "Don't Miss a Step",
+  rightText = 'Get the latest updates and details about the event.',
+  rightButtonText = 'Newsletter',
+  leftBackgroundImage = 'https://images.unsplash.com/photo-1571008887538-b36bb32f4571?auto=format&fit=crop&w=1200&q=80',
+} = Astro.props;
+---
+
+<section class="grid grid-cols-1 lg:grid-cols-2 min-h-screen">
+  <div class="relative min-h-[50vh] lg:min-h-screen flex items-center justify-center p-8 md:p-12 lg:p-16 text-white overflow-hidden" style={`background-image: url('${leftBackgroundImage}'); background-size: cover; background-position: center;`}>
+    <div class="absolute inset-0 bg-gradient-to-b from-black/30 to-black/70 z-[1]"></div>
+    <div class="relative z-[2] text-center w-full max-w-lg">
+      <h2 class="font-space-grotesk text-4xl md:text-6xl lg:text-7xl font-bold leading-tight text-white mb-4">
+        {leftAmount}
+      </h2>
+      <p class="text-base md:text-lg lg:text-xl leading-relaxed text-white mb-8 opacity-90">
+        {leftSubtext}
+      </p>
+      <Button client:load variant="primary" size="lg" class="text-lg px-6">
+        {leftButtonText}
+      </Button>
+    </div>
+  </div>
+  
+  <div class="bg-neutral-900 flex items-center justify-center p-8 md:p-12 lg:p-16 min-h-[50vh] lg:min-h-screen">
+    <div class="text-center w-full max-w-lg text-white">
+      <h2 class="font-space-grotesk text-3xl md:text-5xl lg:text-6xl font-bold leading-tight text-white mb-6 md:mb-8">
+        {rightHeadline}
+      </h2>
+      <p class="text-base md:text-lg lg:text-xl leading-relaxed text-white mb-8 md:mb-10 opacity-90 max-w-md mx-auto">
+        {rightText}
+      </p>
+      <Button client:load variant="secondary" size="lg" class="!bg-neutral-800/95 !text-primary-500 inline-flex items-center gap-2 hover:!bg-neutral-700/95">
+        {rightButtonText}
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </Button>
+    </div>
+  </div>
+</section>
+

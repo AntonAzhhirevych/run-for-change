@@ -1,0 +1,28 @@
+---
+import RegisterButton from '../RegisterButton.astro';
+
+interface Props {
+  text: string;
+  buttonText?: string;
+}
+
+const {
+  text,
+  buttonText = 'Register',
+} = Astro.props;
+---
+
+<section class="relative min-h-screen bg-primary-500 flex items-start justify-start p-8 md:p-12 xl:p-16">
+  <div class="relative w-full h-full flex flex-col justify-between min-h-[calc(100vh-4rem)] md:min-h-[calc(100vh-6rem)] xl:min-h-[calc(100vh-8rem)]">
+    <p class="text-xl md:text-2xl lg:text-3xl leading-relaxed text-neutral-900 font-medium max-w-lg md:max-w-2xl lg:max-w-3xl">
+      {text}
+    </p>
+    <RegisterButton variant="secondary" size="lg" class="!bg-neutral-800 !text-white self-start shadow-lg hover:!bg-neutral-900 hover:shadow-xl inline-flex items-center gap-2">
+      {buttonText}
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </RegisterButton>
+  </div>
+</section>
+

@@ -1,0 +1,80 @@
+---
+interface Props {
+  id: string;
+  title?: string;
+  closeLabel?: string;
+}
+
+const {
+  id,
+  title = 'Registration',
+  closeLabel = 'Close',
+} = Astro.props;
+---
+
+<div
+  id={id}
+  class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby={`${id}-title`}
+>
+  <div class="relative w-full max-w-2xl mx-4 bg-neutral-800 rounded-2xl shadow-2xl p-8 md:p-12 max-h-[90vh] overflow-y-auto">
+    <button
+      id={`${id}-close`}
+      class="absolute top-4 right-4 text-neutral-400 hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500 rounded-lg p-2"
+      aria-label={closeLabel}
+    >
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+
+    <h2 id={`${id}-title`} class="text-3xl md:text-4xl font-bold text-white mb-8 font-space-grotesk">
+      {title}
+    </h2>
+
+    <slot />
+
+    <script define:vars={{ modalId: id }}>
+      (function() {
+        const modal = document.getElementById(modalId);
+        const closeBtn = document.getElementById(modalId + '-close');
+        
+        if (!modal || !closeBtn) return;
+
+        function openModal() {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+          document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+          document.body.style.overflow = '';
+        }
+
+        closeBtn.addEventListener('click', closeModal);
+        
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) {
+            closeModal();
+          }
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+            closeModal();
+          }
+        });
+
+        // Expose openModal globally so buttons can trigger it
+        if (modalId === 'register-modal') {
+          window.openRegisterModal = openModal;
+        }
+      })();
+    </script>
+  </div>
+</div>
+
