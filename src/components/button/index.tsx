@@ -4,6 +4,7 @@ import { clsx } from 'clsx';
 import { splitProps, type JSXElement } from 'solid-js';
 import type { JSX } from 'solid-js/jsx-runtime';
 
+// This button is used for the register button in the register form and the navigation button in the navigation component
 const buttonVariants = cva(
   'inline-flex items-center justify-center gap-2 font-semibold border-none rounded-2xl  transition-all duration-200 ease-out no-underline outline-none uppercase focus-visible:outline-2 focus-visible:outline-current focus-visible:outline-offset-2 disabled:opacity-50',
   {
